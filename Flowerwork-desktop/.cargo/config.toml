@@ -1,0 +1,3 @@
+[build]
+# 共用 target 目录
+target-dir = "D:/Data/Starcoding/Flowerwork/.cargo-target"

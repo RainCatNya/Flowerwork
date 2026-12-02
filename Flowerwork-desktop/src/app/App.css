@@ -1,0 +1,188 @@
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+:root {
+  --main-clr: #202020; /* 主要颜色 */
+  --theme-clr: #9378dd; /* 强调颜色 */
+  --font: "Source Han Sans CN", "SimSun", "宋体", sans-serif;
+
+  --activity-width: 52px
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  background-color: transparent; /* 阴影区域透出桌面 */
+}
+#app {
+  padding: 14px;
+}
+#app:has(>.app.is-max) {
+  padding: 0;
+}
+
+html {
+  font-family: var(--font); /* 子元素继承 */
+  color: white;
+}
+
+/* 外壳 */
+div.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--main-clr);
+  border: 1px solid var(--theme-clr); /* 窗口边框 */
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.55); /* 窗口阴影 */
+}
+.app.is-blur {
+  border-color: #565453; /* 失焦时边框 */
+}
+.app.is-max {
+  border-color: transparent; /* 最大化时隐去边框 */
+}
+
+  /* 标题栏 */
+  header.title-bar {
+    /* data-tauri-drag-region */
+    flex: none; /* 不参与父组件app的flex布局 */
+    display: flex;
+    height: 60px;
+    align-items: center;
+    transition: opacity 0.4s ease; /* 失焦变淡 */
+  }
+  .title-bar img.appico {
+    width: 35px;
+    height: 35px;
+    margin-left: 10px;
+    transition: opacity 0.4s ease;
+  }
+  .title-bar .controls {
+    /* 窗口控件组 */
+    display: flex;
+    height: 40px;
+    margin-left: auto;
+    margin-bottom: auto;
+  }
+  .title-bar .controls button {
+    display: flex;
+    align-items: center; /* 图标居中 */
+    justify-content: center;
+    height: 100%;
+    width: 50px;
+    background-color: transparent;
+    border: none;
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+  }
+  .title-bar .controls #close-btn {
+    transition: background-color 0.15s ease;
+  }
+  .title-bar .controls button:hover {
+    background-color: #ffffff14;
+  }
+  .title-bar .controls #close-btn:hover {
+    background-color: #c42b1c;
+  }
+  .title-bar .controls button svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1;
+    transition: opacity 0.4s ease;
+  }
+
+  /* 失焦时的标题栏 */
+  .app.is-blur header.title-bar .controls button:not(:hover) svg {
+    opacity: 0.5; /* 图标变淡, 底色不受影响 */
+  }
+  .app.is-blur header.title-bar .controls button:hover svg {
+    transition: none; /* 悬停立即恢复原色 */
+  }
+  .app.is-blur header.title-bar .controls button,
+  .app.is-blur header.title-bar .controls #close-btn {
+    transition: none; /* 悬停底色立即切换 */
+  }
+
+  /* Body */
+  div.body {
+    display: flex; /* 活动栏与内容区横排 */
+    flex: 1;
+    min-height: 0;
+    position: relative; /* 绝对定位 rail 的基准 */
+    padding-left: 2px;
+    background-color: transparent;
+    border: none;
+    border-radius: 14px;
+  }
+
+  /* 活动栏 */
+  .body aside.activity {
+    position: absolute; /* 脱离布局 */
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column; /* 纵向排列 */
+    align-items: flex-start;
+    width: var(--activity-width);
+    padding: 8px;
+    padding-left: 4px;
+    gap: 8px;
+    overflow: hidden;
+    border-radius: 0 14px 14px 0;
+    background-color: transparent;
+    border: none;
+  }
+  .activity button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 10px; /* 图标水平居中 */
+    height: 45px;
+    width: 45px;
+    font: inherit; /* 按钮不继承字体 */
+    background-color: transparent;
+    border: none;
+    color: #b0b0b0;
+    border-radius: 9px;
+  }
+  .activity button svg {
+    width: 25px;
+    height: 25px;
+    flex: none; /* 不被 flex 压缩 */
+    color: inherit;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .activity button:hover {
+    background-color: #333333;
+    color: #ffffff;
+  }
+  .activity button.active {
+    color: var(--theme-clr);
+  }
+
+/* 内容区 */
+div.page {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin-left: var(--activity-width);
+  border-radius: 20px 0px 0px 0px;
+  margin-left: var(--activity-width);
+}

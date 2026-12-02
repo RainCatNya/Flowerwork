@@ -1,0 +1,26 @@
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 依赖
+node_modules/
+
+# 构建产物
+*.apk
+*.aab
+*.local
+**/dist/
+**/.kotlin/
+.cargo-target/
+**/target/
+**/src-tauri/gen/android/app/build/
+**/src-tauri/gen/android/.gradle/
+
+# 个人笔记与聊天
+Documents/
+
+# 本地数据
+**/seed-diary*.json
+**/public/dev/

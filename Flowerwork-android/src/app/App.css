@@ -1,0 +1,115 @@
+/* 主样式表 App.css */
+*, *::before, *::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  user-select: none;
+} html, body, #app { /* 页面 */
+  height: 100%;
+  background-color:  var(--act-background);
+} body {
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "FengTang";
+} @font-face {
+  font-family: "FengTang";
+  src: url("../assets/fonts/XNSFengTangHaiYanWei.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  /* 基本 */ 
+  --theme: #ac8ff7;           
+  --act-background: #ebe8ef;  /* 标题栏 */
+  --page-background: #ebe8ef; /* 页面 */
+
+  --c-btn-size: 80px; /* Univ-btn 大小 */
+  
+  /* 环境 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* 层 */
+  --layer-mask: 5;      /* 遮罩 */
+  --layer-act-bar: 2;   /* 标题栏 */
+}
+
+/* 全局页面布局 */
+div.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: var(--safe-top);
+}
+
+/* 标题栏 */
+div.act-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-act-bar);
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+
+  height: 50px;
+  background-color: var(--act-background);
+} .act-bar > button * { /* 菜单图标 */
+  width: 40px;
+  height: 40px;
+} .act-bar > p { /* 标题文本 */
+  position: absolute;   /* 脱出 flex, 不受两侧宽度影响 */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px
+} 
+
+/* 页面 */
+main.page {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--page-background);
+} .page-root { /* 页面滚动容器 */
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  background-color: var(--page-background);
+}
+
+/* 页面切换 */
+.slide-forward-enter-active, .slide-forward-leave-active,
+.slide-back-enter-active, .slide-back-leave-active {
+  transition: transform .32s cubic-bezier(.4, 0, .2, 1), opacity .32s ease;
+} .slide-forward-enter-active {
+  z-index: 2; /* 前进时新页在上 */
+} .slide-forward-leave-active {
+  z-index: 1;
+} .slide-back-enter-active {
+  z-index: 1; /* 返回时旧页在上 */
+} .slide-back-leave-active {
+  z-index: 2;
+} .slide-forward-enter-from {
+  transform: translateX(100%);
+} .slide-forward-leave-to {
+  transform: translateX(-30%);
+  opacity: .6;
+} .slide-back-enter-from {
+  transform: translateX(-30%);
+  opacity: .6;
+} .slide-back-leave-to {
+  transform: translateX(100%);
+}
+
+/* 组件 */
+button, [attr|="btn"], textarea { /* 所有按钮 */
+  /* 清除默认UA属性 */
+  font: inherit;
+  border: inherit;
+  display: inherit;
+  text-align: inherit;
+  line-height: inherit;
+  white-space: inherit;
+  background: none;
+  outline: none;
+}
